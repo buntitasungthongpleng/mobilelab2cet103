@@ -1,22 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:mobilelab1cet114/screen/item.dart';  // ✅ ใช้แค่ Item
+import 'screen/home_page.dart';
 
 void main() {
-  runApp(const MyApp()); 
+  runApp(const Cet103BookStore());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class Cet103BookStore extends StatelessWidget {
+  const Cet103BookStore({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,  // ซ่อนแถบ debug
-      title: "CET App ID:114",
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primarySwatch: Colors.blue,  // ธีมหลักโทนฟ้า
+        scaffoldBackgroundColor: Colors.white,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFFFE0B2), // สีส้มอ่อน
+          titleTextStyle: TextStyle(
+            fontSize: 20,
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
-      home: const Item(),   // ✅ หน้าแรกเป็น Item()
+      home: const HomePage(),
     );
   }
 }
